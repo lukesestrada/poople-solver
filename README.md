@@ -10,4 +10,5 @@ The data folder contains two files: 1) an English words data set I (Claude) foun
 FILES:
 
 solver.py is a CLI which prints out the shortest found path from a starting word to 'poop'. Usage: python solver.py start_word 
+
 testing.ipynb is where I did some messing around and data checks to arrive at my final candidates.txt dataset. I also produced some summary statistics, such as % of words in candidates.txt chainable to poop, longest and shortest path, etc.
