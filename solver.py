@@ -70,11 +70,11 @@ def search(start_word: str, words: set[str]) -> Tree:
                 new_word = curr_node.word[0:i] + letter + curr_node.word[i+1:]
 
                 if new_word == "poop":
-                    path = ["poop"]
+                    path = [new_word]
 
                     #traverse back up path 
-                    while not curr_node.parent is None: 
-                        path.append(curr_node.parent.word)
+                    while not curr_node is None: 
+                        path.append(curr_node.word)
                         curr_node = curr_node.parent
                     
                     return path[::-1] 
@@ -111,7 +111,11 @@ def main():
     if path is None:
         print(f"There is no path from {start_word} to poop")
     else:
-        print(f"Optimal path is {len(path)} steps. Optimal trajectory: {path}")
+        print()
+        print(f"Optimal path is {len(path)-1} step(s).")
+        print(f"Optimal trajectory: ")
+        print(" -> ".join(path))
+        print()
 
 if __name__ == "__main__":
 
