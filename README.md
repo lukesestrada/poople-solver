@@ -1,4 +1,4 @@
-SUMMARY:
+SUMMARY: \n
 I was ragebaited by the Poople the other day (word game found at https://poople.io/), and I decided that making a naive solver would be a fun exercise. 
 While this solution is probably not optimal (and may have bugs), I took it as an opportunity to practice the fundamentals (graphs, search) by hand, in hopes that doing so might slow the AI-induced rot of my brain. 
 
