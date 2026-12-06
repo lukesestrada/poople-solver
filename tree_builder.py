@@ -36,7 +36,7 @@ class Tree():
         child.depth = parent.depth + 1 
     
 
-def build_tree(start_word: str, words: set[str]) -> Tree: 
+def search(start_word: str, words: set[str]) -> Tree: 
 
     #bad input handling 
     if len(start_word) != 4:
@@ -53,14 +53,26 @@ def build_tree(start_word: str, words: set[str]) -> Tree:
     while tree.frontier: #while frontier not empty 
 
         curr_node = tree.frontier.popleft() #get oldest node
+
         for i in range(4): 
             for letter in "abcdefghijklmnopqrstuvwxyz":
                 new_word = curr_node.word[0:i] + letter + curr_node.word[i+1:]
-                if new_word in words and new_word not in seen: 
 
+                if new_word == "poop":
+                    path = ["poop"]
+
+                    #traverse back up path 
+                    while not curr_node.parent is None: 
+                        path.append(curr_node.parent.word)
+                        curr_node = curr_node.parent
+                    
+                    return path[::-1] 
+
+                elif new_word in words and new_word not in seen:
+                    
                     new_node = Node(new_word)
                     tree.add_child(curr_node, new_node)
                     tree.frontier.append(new_node)
                     seen.add(new_word)
 
-    return tree 
+    return None # no path found  
